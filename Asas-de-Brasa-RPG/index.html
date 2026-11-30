@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101823">
+  <meta name="description" content="Uma aventura de fantasia sobre coragem, escolhas e laços com dragões.">
+  <title>Asas de Brasa — RPG de navegador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Asas de Brasa, início"><span class="brand-mark">✦</span><span>ASAS <i>DE</i> BRASA</span></a>
+      <div class="side-caption">SUA JORNADA</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-item is-active" data-view="adventure"><span>◈</span> Aventura</button>
+        <button class="nav-item" data-view="character"><span>♙</span> Personagem</button>
+        <button class="nav-item" data-view="journal"><span>▤</span> Diário</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="save-status"><span class="online-dot"></span><span>Progresso salvo neste navegador</span></div>
+        <button class="reset-link" id="resetGame">↺ Recomeçar jornada</button>
+        <span class="version-label">EDIÇÃO WEB · 1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">CAMPANHA <span>/</span> <b id="chapterLabel">O chamado da montanha</b></div>
+        <div class="topbar-right"><span class="day-label" id="dayLabel">DIA 1</span><button class="avatar" id="playerAvatar" aria-label="Ficha de personagem" data-view="character">L</button></div>
+      </header>
+
+      <section class="view is-visible" id="adventureView" aria-label="Aventura">
+        <div class="hero-banner">
+          <div class="hero-overlay"></div><div class="hero-copy">
+            <span class="eyebrow"><span class="tiny-star">✦</span> UMA AVENTURA DE FANTASIA</span>
+            <h1>Asas de<br><em>Brasa</em></h1>
+            <p>Nas montanhas de Vhalora, um laço improvável<br class="desktop-only"> pode mudar o destino de todos.</p>
+            <div class="hero-meta"><span>◷ &nbsp;~ 15 MIN</span><span>♧ &nbsp;RPG NARRATIVO</span></div>
+          </div>
+          <div class="dragon-art" aria-hidden="true"><div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="dragon-silhouette"><svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg"><path d="M20 119c17-30 46-43 79-37-8-19-22-31-41-37 33-5 58 6 76 31 19-16 42-24 72-22-19 11-28 25-27 41 18 4 34-1 52-14-6 25-25 42-54 48-18 18-45 21-72 11-22 15-50 14-69 0-8 2-12 7-14 16-9-11-10-24-2-37z"/><path d="m104 84-41-47 58 27 16 16zm68-8 36-36-8 54-17 12z"/></svg></div><div class="glow"></div></div>
+          <div class="banner-index">01 <span>/</span> 04</div>
+        </div>
+
+        <div class="content-grid">
+          <section class="story-column">
+            <div class="section-heading"><span class="section-kicker">CAPÍTULO <b id="chapterNumber">I</b></span><span class="heading-rule"></span><span class="location-tag">⌖ <span id="locationLabel">Vila de Brumafria</span></span></div>
+            <article class="story-card">
+              <div class="story-topline"><span id="storyType">O COMEÇO DE TUDO</span><span>✧</span></div>
+              <h2 id="storyTitle">O último ovo</h2>
+              <div class="story-body" id="storyBody" aria-live="polite"></div>
+              <div class="story-prompt" id="storyPrompt">O que você faz?</div>
+              <div class="choices" id="choices"></div>
+            </article>
+            <div class="combat-panel is-hidden" id="combatPanel">
+              <div class="combat-head"><span>⚔ ENCONTRO</span><span id="enemyName">Sentinela da névoa</span></div>
+              <div class="enemy-health"><div class="health-caption"><span>VIGOR DO OPONENTE</span><b id="enemyHealthText">30 / 30</b></div><div class="health-track"><div id="enemyHealthBar" class="health-fill enemy-fill"></div></div></div>
+              <p class="combat-log" id="combatLog" aria-live="polite">A criatura bloqueia o caminho. Escolha como agir.</p>
+              <div class="combat-actions"><button class="choice-button" id="attackButton"><span class="choice-icon">⚔</span><span><b>Golpe preciso</b><small>Ataca com sua arma</small></span><span class="choice-arrow">›</span></button><button class="choice-button" id="bondButton"><span class="choice-icon">✦</span><span><b>Chamar Brasa</b><small>Usa a força do vínculo</small></span><span class="choice-arrow">›</span></button><button class="choice-button" id="potionButton"><span class="choice-icon">♧</span><span><b>Usar poção</b><small id="potionLabel">Recupera vigor</small></span><span class="choice-arrow">›</span></button></div>
+            </div>
+            <div class="ending-card is-hidden" id="endingCard"><span class="ending-symbol">✦</span><span class="eyebrow">FIM DO PRIMEIRO CAPÍTULO</span><h2>Uma nova lenda começa.</h2><p id="endingText"></p><button class="secondary-button" id="replayButton">Jogar novamente <span>↗</span></button></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="quest-card"><div class="card-heading"><span id="questStatusLabel">MISSÃO ATUAL</span><span class="quest-glyph">✧</span></div><h3 id="questTitle">O chamado da montanha</h3><p id="questDescription">Descubra a origem do estranho brilho que surgiu na serra.</p><div class="quest-progress-label"><span>PROGRESSO</span><b id="questProgressText">0 / 3</b></div><div class="progress-track"><div class="progress-fill" id="questProgress"></div></div><div class="quest-reward"><span>✦</span><span id="questRewardLabel">RECOMPENSA</span><b>+ 40 XP</b></div></section>
+            <section class="companion-card"><div class="companion-top"><span class="card-heading">SEU COMPANHEIRO</span><span class="bond-badge">VÍNCULO <b id="bondText">12%</b></span></div><div class="companion-visual"><div class="companion-orb"></div><div class="companion-dragon"><svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg"><path d="M20 119c17-30 46-43 79-37-8-19-22-31-41-37 33-5 58 6 76 31 19-16 42-24 72-22-19 11-28 25-27 41 18 4 34-1 52-14-6 25-25 42-54 48-18 18-45 21-72 11-22 15-50 14-69 0-8 2-12 7-14 16-9-11-10-24-2-37z"/><path d="m104 84-41-47 58 27 16 16zm68-8 36-36-8 54-17 12z"/></svg></div><span class="spark spark-one">✦</span><span class="spark spark-two">·</span><span class="spark spark-three">✧</span></div><h3 id="dragonName">Brasa</h3><p class="dragon-subtitle">Filhote de dragão rubro</p><div class="companion-stats"><div><span>VIGOR</span><b id="dragonHp">24</b></div><div><span>FORÇA</span><b id="dragonPower">8</b></div><div><span>VÍNCULO</span><b id="bondStat">12%</b></div></div></section>
+            <div class="hint-card"><span>✧</span><p>Suas escolhas moldam a aventura. Não existe caminho errado.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view secondary-view" id="characterView" aria-label="Personagem"><div class="page-heading"><span class="eyebrow">SUA FICHA</span><h1>Quem é <em>você?</em></h1><p>Personalize o nome e a apresentação do personagem.</p></div><div class="character-grid"><article class="profile-card"><div class="profile-avatar" id="characterAvatar">L</div><span class="eyebrow" id="characterRole">AVENTUREIRA</span><h2 id="characterDisplayName">Lyra</h2><p id="characterDescription">Exploradora das trilhas antigas</p><div class="level-line"><span>NÍVEL <b id="levelValue">1</b></span><span id="xpValue">0 / 100 XP</span></div><div class="progress-track"><div class="progress-fill" id="xpProgress"></div></div><form class="identity-form" id="characterForm"><label class="identity-label" for="characterName">Nome do personagem</label><input id="characterName" name="name" type="text" minlength="2" maxlength="18" autocomplete="off" required><fieldset><legend>Apresentação</legend><label class="gender-option"><input type="radio" name="gender" value="feminino" checked><span>Feminino</span></label><label class="gender-option"><input type="radio" name="gender" value="masculino"><span>Masculino</span></label></fieldset><button class="save-character" type="submit">Salvar personagem <span>✓</span></button></form></article><article class="stats-card"><span class="card-heading">ATRIBUTOS</span><div class="attribute"><span>♥</span><div><b>Vigor</b><small>Resistência em combate</small></div><strong id="playerHp">36</strong></div><div class="attribute"><span>⚔</span><div><b>Precisão</b><small>Força dos seus golpes</small></div><strong id="playerPower">9</strong></div><div class="attribute"><span>✦</span><div><b>Vínculo</b><small>Conexão com Brasa</small></div><strong id="playerBond">12%</strong></div><div class="attribute"><span>♧</span><div><b>Poções</b><small>Frascos de cura disponíveis</small></div><strong id="potionCount">2</strong></div></article><article class="inventory-card"><span class="card-heading">MOCHILA</span><div class="inventory-item"><span class="item-icon">⚔</span><div><b>Lâmina de viagem</b><small>Uma companheira confiável.</small></div><span>×1</span></div><div class="inventory-item"><span class="item-icon">♧</span><div><b>Poção simples</b><small>Recupera 14 pontos de vigor.</small></div><span id="inventoryPotions">×2</span></div><div class="inventory-item"><span class="item-icon">✦</span><div><b>Pingente de âmbar</b><small>Quente ao toque, sem explicação.</small></div><span>×1</span></div></article></div></section>
+
+      <section class="view secondary-view" id="journalView" aria-label="Diário"><div class="page-heading"><span class="eyebrow">ANOTAÇÕES DA JORNADA</span><h1>Diário de <em>bordo</em></h1><p>Os momentos importantes ficam registrados aqui.</p></div><div class="journal-layout"><div class="journal-timeline" id="journalEntries"></div><aside class="journal-note"><span>✧ NOTA DA AVENTUREIRA</span><p>“Às vezes, coragem é parar para ouvir.”</p><small id="journalSignature">— anotações de Lyra</small><div class="journal-illustration">✦</div></aside></div></section>
+
+      <footer class="footer"><span>ASAS DE BRASA <i>·</i> UM RPG DE NAVEGADOR</span><span>CRIADO PARA JOGAR COM CALMA</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

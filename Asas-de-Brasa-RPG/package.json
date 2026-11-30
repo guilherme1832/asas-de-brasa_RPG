@@ -1,0 +1,12 @@
+{
+  "name": "asas-de-brasa-rpg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RPG narrativo de navegador, feito com HTML, CSS e JavaScript puro.",
+  "scripts": {
+    "test": "node --test",
+    "preview": "node tools/preview-server.mjs",
+    "check": "node --check js/game.js && node --check js/story.js && node --check js/ui.js && node --check js/main.js"
+  }
+}
